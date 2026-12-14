@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "toolchain": { "node": "22" },
+  "image": ["set -e; A=$(uname -m); case $A in x86_64) A=x64;; aarch64) A=arm64;; esac; V=v22.19.0; F=node-$V-linux-$A.tar.gz; cd /tmp; curl -fsSLO https://nodejs.org/dist/$V/SHASUMS256.txt; curl -fsSLO https://nodejs.org/dist/$V/$F; grep \"  $F\\$\" SHASUMS256.txt | sha256sum -c -; sudo tar -xzf $F -C /usr/local --strip-components=1; rm -f $F SHASUMS256.txt; node --version"],
+  "setup": [],
+  "verify": [{ "name": "unit tests", "run": "node --test 'test/**/*.test.js'" }],
+  "protectedPaths": ["test/math.test.js", ".github/**"],
+  "highRiskPaths": ["package.json"],
+  "env": { "required": [] }
+}
